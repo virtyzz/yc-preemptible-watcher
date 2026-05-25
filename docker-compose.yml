@@ -1,0 +1,11 @@
+services:
+  yc-preemptible-watcher:
+    build: .
+    container_name: yc-preemptible-watcher
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:${HEALTHCHECK_PORT:-8080}:8080"
+    volumes:
+      - ./secrets:/run/secrets:ro
